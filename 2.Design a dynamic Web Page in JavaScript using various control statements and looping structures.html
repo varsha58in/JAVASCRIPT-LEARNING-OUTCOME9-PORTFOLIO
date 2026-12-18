@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Control Statements</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        h3 {
+            color: #24558a;
+        }
+
+        input {
+            padding: 10px;
+            width: 180px;
+            margin: 8px;
+        }
+
+        button {
+            background: #17365d;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        #output {
+            background: #e8f1fa;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: left;
+            line-height: 1.8;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>JavaScript Control Statements</h1>
+    <p>Working with Conditions and Loops</p>
+
+    <h3>1. If-Else Statement</h3>
+
+    Enter Marks:
+    <input type="number" id="marks"
+           placeholder="Enter marks" min="0" max="100">
+
+    <br>
+
+    <button onclick="checkResult()">Check Result</button>
+
+    <h3>2. Switch Statement</h3>
+
+    Enter Day Number (1-7):
+    <input type="number" id="day"
+           placeholder="Enter day">
+
+    <br>
+
+    <button onclick="checkDay()">Show Day</button>
+
+    <h3>3. For Loop</h3>
+
+    Enter Number:
+    <input type="number" id="table"
+           placeholder="Enter number">
+
+    <br>
+
+    <button onclick="showTable()">Print Table</button>
+
+    <h3>4. While Loop</h3>
+
+    Enter Number:
+    <input type="number" id="count"
+           placeholder="Enter number">
+
+    <br>
+
+    <button onclick="countNumbers()">Start Counting</button>
+
+    <div id="output">
+        <b>Output will appear here.</b>
+    </div>
+
+</div>
+
+<script>
+
+function checkResult() {
+
+    let marks = Number(
+        document.getElementById("marks").value
+    );
+
+    let result;
+
+    if (document.getElementById("marks").value === "" ||
+        marks < 0 || marks > 100) {
+        result = "Please enter marks between 0 and 100.";
+    }
+    else if (marks >= 40) {
+        result = "Congratulations! You are PASS.";
+    }
+    else {
+        result = "Sorry! You are FAIL.";
+    }
+
+    document.getElementById("output").innerHTML =
+        "<b>If-Else Output:</b><br>" + result;
+}
+
+
+function checkDay() {
+
+    let day = Number(
+        document.getElementById("day").value
+    );
+
+    let name;
+
+    switch(day) {
+        case 1: name = "Monday"; break;
+        case 2: name = "Tuesday"; break;
+        case 3: name = "Wednesday"; break;
+        case 4: name = "Thursday"; break;
+        case 5: name = "Friday"; break;
+        case 6: name = "Saturday"; break;
+        case 7: name = "Sunday"; break;
+        default: name = "Invalid Day Number";
+    }
+
+    document.getElementById("output").innerHTML =
+        "<b>Switch Output:</b><br>" + name;
+}
+
+
+function showTable() {
+
+    let n = Number(
+        document.getElementById("table").value
+    );
+
+    if (document.getElementById("table").value === "") {
+        document.getElementById("output").innerHTML =
+            "Please enter a number.";
+        return;
+    }
+
+    let result = "<b>For Loop - Multiplication Table:</b><br>";
+
+    for(let i = 1; i <= 10; i++) {
+        result += n + " × " + i + " = " + (n * i) + "<br>";
+    }
+
+    document.getElementById("output").innerHTML = result;
+}
+
+
+function countNumbers() {
+
+    let n = Number(
+        document.getElementById("count").value
+    );
+
+    if (document.getElementById("count").value === "" ||
+        !Number.isInteger(n) || n < 1 || n > 100) {
+        document.getElementById("output").innerHTML =
+            "Please enter a whole number between 1 and 100.";
+        return;
+    }
+
+    let i = 1;
+    let result = "<b>While Loop - Counting:</b><br>";
+
+    while(i <= n) {
+        result += i + "<br>";
+        i++;
+    }
+
+    document.getElementById("output").innerHTML = result;
+}
+
+</script>
+
+</body>
+</html>

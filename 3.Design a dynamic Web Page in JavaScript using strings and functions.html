@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Strings and Functions</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 8px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #17365d;
+            color: white;
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #output {
+            background: #e8f1fa;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: left;
+            line-height: 1.8;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>JavaScript Strings and Functions</h1>
+
+    <p>Enter Your Name:</p>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <p>Enter Your Message:</p>
+    <input type="text" id="message"
+           placeholder="Enter your message">
+
+    <br><br>
+
+    <button onclick="greet()">Greeting</button>
+    <button onclick="upperCase()">Uppercase</button>
+    <button onclick="lowerCase()">Lowercase</button>
+    <button onclick="reverseText()">Reverse</button>
+    <button onclick="countLength()">Count Length</button>
+    <button onclick="showDetails()">Show All</button>
+
+    <div id="output">
+        <b>Output will appear here.</b>
+    </div>
+
+</div>
+
+<script>
+
+// Greeting Function
+function greet() {
+
+    let name = document.getElementById("name").value;
+
+    if (name.trim() === "") {
+        document.getElementById("output").innerHTML =
+            "Please enter your name.";
+        return;
+    }
+
+    document.getElementById("output").innerHTML =
+        "<b>Greeting:</b><br>Hello, " + name + "! Welcome.";
+}
+
+
+// Uppercase Function
+function upperCase() {
+
+    let msg = document.getElementById("message").value;
+
+    document.getElementById("output").innerHTML =
+        "<b>Uppercase:</b><br>" + msg.toUpperCase();
+}
+
+
+// Lowercase Function
+function lowerCase() {
+
+    let msg = document.getElementById("message").value;
+
+    document.getElementById("output").innerHTML =
+        "<b>Lowercase:</b><br>" + msg.toLowerCase();
+}
+
+
+// Reverse String Function
+function reverseText() {
+
+    let msg = document.getElementById("message").value;
+
+    let reverse = msg.split("").reverse().join("");
+
+    document.getElementById("output").innerHTML =
+        "<b>Reversed String:</b><br>" + reverse;
+}
+
+
+// String Length Function
+function countLength() {
+
+    let msg = document.getElementById("message").value;
+
+    document.getElementById("output").innerHTML =
+        "<b>String Length:</b><br>" + msg.length;
+}
+
+
+// Display All Results
+function showDetails() {
+
+    let name = document.getElementById("name").value;
+    let msg = document.getElementById("message").value;
+
+    let reverse = msg.split("").reverse().join("");
+
+    document.getElementById("output").innerHTML =
+
+        "<h3>Output Results</h3>" +
+
+        "<b>Greeting:</b> Hello, " + name + "!<br>" +
+
+        "<b>Original String:</b> " + msg + "<br>" +
+
+        "<b>Uppercase:</b> " + msg.toUpperCase() + "<br>" +
+
+        "<b>Lowercase:</b> " + msg.toLowerCase() + "<br>" +
+
+        "<b>Reversed String:</b> " + reverse + "<br>" +
+
+        "<b>String Length:</b> " + msg.length;
+}
+
+</script>
+
+</body>
+</html>

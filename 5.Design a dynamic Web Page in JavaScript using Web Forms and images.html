@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Forms and Images</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        input, select {
+            padding: 10px;
+            width: 85%;
+            margin: 8px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #17365d;
+            color: white;
+            padding: 10px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #output {
+            background: #e8f1fa;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: left;
+            line-height: 1.8;
+            border-radius: 8px;
+        }
+
+        #output img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Web Forms and Images</h1>
+
+    <h3>Student Registration Form</h3>
+
+    <form id="studentForm">
+
+        <input type="text" id="name"
+        placeholder="Enter Your Name" required>
+
+        <input type="email" id="email"
+        placeholder="Enter Your Email" required>
+
+        <input type="number" id="roll"
+        placeholder="Enter Roll Number" required>
+
+        <select id="course" required>
+            <option value="">Select Your Course</option>
+            <option>COPA ITI</option>
+            <option>Computer Science</option>
+            <option>Web Designing</option>
+        </select>
+
+        <p><b>Upload Your Image:</b></p>
+
+        <input type="file" id="photo"
+        accept="image/*" required>
+
+        <br>
+
+        <button type="submit">Submit Form</button>
+
+        <button type="reset">Reset</button>
+
+    </form>
+
+    <div id="output">
+        <b>Your details will appear here.</b>
+    </div>
+
+</div>
+
+<script>
+
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+document.getElementById("studentForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let roll = document.getElementById("roll").value;
+    let course = document.getElementById("course").value;
+
+    let photo = document.getElementById("photo").files[0];
+
+    if (!photo || !photo.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+    }
+
+    let imageURL = URL.createObjectURL(photo);
+
+    document.getElementById("output").innerHTML =
+
+        "<h3>Registration Successful!</h3>" +
+
+        "<b>Student Name:</b> " +
+        escapeHTML(name) + "<br>" +
+
+        "<b>Email:</b> " +
+        escapeHTML(email) + "<br>" +
+
+        "<b>Roll Number:</b> " +
+        escapeHTML(roll) + "<br>" +
+
+        "<b>Course:</b> " +
+        escapeHTML(course) + "<br>" +
+
+        "<b>Uploaded Image:</b>" +
+
+        "<img src='" + imageURL +
+        "' alt='Student Image'>";
+
+});
+
+document.getElementById("studentForm")
+.addEventListener("reset", function() {
+
+    document.getElementById("output").innerHTML =
+        "<b>Your details will appear here.</b>";
+
+});
+
+</script>
+
+</body>
+</html>

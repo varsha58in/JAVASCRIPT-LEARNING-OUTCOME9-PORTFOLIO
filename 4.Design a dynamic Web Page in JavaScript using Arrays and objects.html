@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Arrays and Objects</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 8px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #17365d;
+            color: white;
+            padding: 10px 18px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #output {
+            background: #e8f1fa;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: left;
+            line-height: 1.8;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #789;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>JavaScript Arrays and Objects</h1>
+
+    <h3>Enter Student Details</h3>
+
+    <input type="text" id="name"
+           placeholder="Enter Student Name">
+
+    <input type="number" id="roll"
+           placeholder="Enter Roll Number">
+
+    <input type="number" id="marks"
+           placeholder="Enter Marks (0-100)">
+
+    <br>
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <button onclick="displayStudents()">Display Records</button>
+
+    <button onclick="calculateAverage()">Calculate Average</button>
+
+    <div id="output">
+        <b>Output will appear here.</b>
+    </div>
+
+</div>
+
+<script>
+
+// Creating an Array
+let students = [];
+
+// Adding Student Object
+function addStudent() {
+
+    let name = document.getElementById("name").value.trim();
+    let roll = document.getElementById("roll").value;
+    let marks = document.getElementById("marks").value;
+
+    if (name === "" || roll === "" || marks === "" ||
+        Number(marks) < 0 || Number(marks) > 100 ||
+        Number(roll) <= 0) {
+
+        document.getElementById("output").innerHTML =
+            "Please enter valid student details.";
+        return;
+    }
+
+    let student = {
+        name: name,
+        roll: Number(roll),
+        marks: Number(marks)
+    };
+
+    students.push(student);
+
+    document.getElementById("output").innerHTML =
+        "Student added successfully!";
+
+    document.getElementById("name").value = "";
+    document.getElementById("roll").value = "";
+    document.getElementById("marks").value = "";
+}
+
+
+// Displaying Array Objects
+function displayStudents() {
+
+    let result = "<h3>Student Records</h3>";
+
+    if (students.length === 0) {
+        document.getElementById("output").innerHTML =
+            "No student records found.";
+        return;
+    }
+
+    result += "<table>";
+    result += "<tr><th>Name</th><th>Roll No.</th><th>Marks</th></tr>";
+
+    for (let student of students) {
+
+        result += "<tr>";
+        result += "<td>" + student.name + "</td>";
+        result += "<td>" + student.roll + "</td>";
+        result += "<td>" + student.marks + "</td>";
+        result += "</tr>";
+    }
+
+    result += "</table>";
+
+    document.getElementById("output").innerHTML = result;
+}
+ // Calculating Average Marks
+function calculateAverage() {
+
+    if (students.length === 0) {
+        document.getElementById("output").innerHTML =
+            "Please add student records first.";
+        return;
+    }
+
+    let total = 0;
+
+    for (let student of students) {
+        total += student.marks;
+    }
+
+    let average = total / students.length;
+
+    document.getElementById("output").innerHTML =
+        "<h3>Student Result</h3>" +
+        "Total Students: " + students.length + "<br>" +
+        "Total Marks: " + total + "<br>" +
+        "Average Marks: " + average.toFixed(2);
+}
+
+</script>
+
+</body>
+</html>
